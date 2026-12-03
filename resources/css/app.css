@@ -1,0 +1,345 @@
+
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* =========================================================
+   TAILWIND -> BOOTSTRAP ADJUSTMENTS
+========================================================= */
+
+/* Global list reset */
+ul,
+ol,
+menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================================================
+   SIDEBAR MENU BUTTON
+========================================================= */
+
+/* Base */
+.sidebar-menu-button {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.5rem;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0.375rem;
+    padding: 0.5rem;
+    text-align: left;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--sidebar-foreground);
+    background: transparent;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    outline: none;
+    transition:
+        width 150ms ease,
+        height 150ms ease,
+        padding 150ms ease,
+        background-color 150ms ease,
+        color 150ms ease;
+}
+
+.sidebar-menu-button:hover,
+.sidebar-menu-button[data-state="open"]:hover,
+.sidebar-menu-button[data-active="true"] {
+    background-color: var(--sidebar-accent);
+    color: var(--sidebar-accent-foreground);
+}
+
+.sidebar-menu-button[data-active="true"] {
+    font-weight: 500;
+}
+
+.sidebar-menu-button:focus-visible {
+    outline: 2px solid var(--sidebar-ring);
+    outline-offset: 2px;
+}
+
+.sidebar-menu-button:active {
+    background-color: var(--sidebar-accent);
+    color: var(--sidebar-accent-foreground);
+}
+
+.sidebar-menu-button:disabled,
+.sidebar-menu-button[aria-disabled="true"] {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* Variants */
+.sidebar-menu-button-outline {
+    background-color: var(--bs-body-bg);
+    box-shadow: 0 0 0 1px var(--sidebar-border);
+}
+
+.sidebar-menu-button-outline:hover {
+    box-shadow: 0 0 0 1px var(--sidebar-accent);
+}
+
+/* Sizes */
+.sidebar-menu-button-size-default {
+    height: 2rem;
+    font-size: 0.875rem;
+}
+
+.sidebar-menu-button-size-sm {
+    height: 1.75rem;
+    font-size: 0.75rem;
+}
+
+.sidebar-menu-button-size-lg {
+    height: 3rem;
+    font-size: 0.875rem;
+}
+
+/* Icons */
+.sidebar-menu-button > svg {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+}
+
+/* Last span */
+.sidebar-menu-button > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Sidebar collapsed state */
+[data-collapsible="icon"] .sidebar-menu-button {
+    width: 2rem;
+    height: 2rem;
+    padding: 0.5rem;
+}
+
+[data-collapsible="icon"] .sidebar-menu-button-size-lg {
+    padding: 0;
+}
+
+[data-sidebar="menu-item"]:has([data-sidebar="menu-action"])
+    [data-sidebar="menu-button"] {
+    padding-right: 2rem;
+}
+
+/* Screen reader only */
+.sr-only {
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    position: absolute;
+    overflow: hidden;
+}
+
+/* =========================================================
+   THEME VARIABLES
+========================================================= */
+
+:root {
+    color-scheme: light;
+
+    --background: #FFFFFF;
+    --foreground: #0A0A0A;
+
+    --card: #FFFFFF;
+    --card-foreground: #0A0A0A;
+
+    --popover: #FFFFFF;
+    --popover-foreground: #0A0A0A;
+
+    --primary: #171717;
+    --primary-foreground: #FAFAFA;
+
+    --secondary: #F5F5F5;
+    --secondary-foreground: #171717;
+
+    --muted: #F5F5F5;
+    --muted-foreground: #737373;
+
+    --accent: #F5F5F5;
+    --accent-foreground: #171717;
+
+    --destructive: #E7000B;
+    --destructive-foreground: #E7000B;
+
+    --border: #E5E5E5;
+    --input: #E5E5E5;
+    --ring: #D4D4D4;
+
+    --chart-1: #F54900;
+    --chart-2: #009689;
+    --chart-3: #104E64;
+    --chart-4: #FFB900;
+    --chart-5: #FE9A00;
+
+    --radius: 0.625rem;
+
+    --sidebar: #FAFAFA;
+    --sidebar-foreground: #0A0A0A;
+    --sidebar-primary: #171717;
+    --sidebar-primary-foreground: #FAFAFA;
+    --sidebar-accent: #F5F5F5;
+    --sidebar-accent-foreground: #171717;
+    --sidebar-border: #E5E5E5;
+    --sidebar-ring: #D4D4D4;
+
+    /* Bootstrap variable overrides */
+    --bs-body-bg: var(--background);
+    --bs-body-color: var(--foreground);
+    --bs-border-color: var(--border);
+    --bs-primary: var(--primary);
+    --bs-secondary: var(--secondary);
+}
+
+/* =========================================================
+   DARK THEME
+========================================================= */
+
+[data-bs-theme="dark"] {
+    color-scheme: dark;
+
+    --background: #0A0A0A;
+    --foreground: #FAFAFA;
+
+    --card: #0A0A0A;
+    --card-foreground: #FAFAFA;
+
+    --popover: #0A0A0A;
+    --popover-foreground: #FAFAFA;
+
+    --primary: #FAFAFA;
+    --primary-foreground: #171717;
+
+    --secondary: #262626;
+    --secondary-foreground: #FAFAFA;
+
+    --muted: #262626;
+    --muted-foreground: #A1A1A1;
+
+    --accent: #262626;
+    --accent-foreground: #FAFAFA;
+
+    --destructive: #82181A;
+    --destructive-foreground: #FB2C36;
+
+    --border: #262626;
+    --input: #262626;
+    --ring: #525252;
+
+    --chart-1: #1447E6;
+    --chart-2: #00BC7D;
+    --chart-3: #FE9A00;
+    --chart-4: #AD46FF;
+    --chart-5: #FF2056;
+
+    --sidebar: #171717;
+    --sidebar-foreground: #FAFAFA;
+    --sidebar-primary: #FAFAFA;
+    --sidebar-primary-foreground: #FAFAFA;
+    --sidebar-accent: #262626;
+    --sidebar-accent-foreground: #FAFAFA;
+    --sidebar-border: #262626;
+    --sidebar-ring: #525252;
+
+    /* Bootstrap variable overrides */
+    --bs-body-bg: var(--background);
+    --bs-body-color: var(--foreground);
+    --bs-border-color: var(--border);
+    --bs-primary: var(--primary);
+    --bs-secondary: var(--secondary);
+}
+
+/* =========================================================
+   BASE STYLES
+========================================================= */
+
+* {
+    border-color: var(--border);
+}
+
+
+
+/* =========================================================
+   SHARED THEME VARIABLES
+========================================================= */
+
+html {
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+
+    --text-base: 1rem;
+    --text-base--line-height: calc(1.5 / 1);
+
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+
+    --text-3xl: 1.875rem;
+    --text-3xl--line-height: calc(2.25 / 1.875);
+
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    --tracking-tight: -0.025em;
+    --tracking-wide: 0.025em;
+    --tracking-wider: 0.05em;
+    --tracking-widest: 0.1em;
+
+    --leading-tight: 1.25;
+    --leading-snug: 1.375;
+    --leading-normal: 1.5;
+    --leading-relaxed: 1.625;
+
+    --radius-xs: 0.125rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+    --animate-spin: spin 1s linear infinite;
+    --animate-ping: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+    --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+    --aspect-video: 16 / 9;
+
+    --default-transition-duration: 0.15s;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+
+    --default-font-family:
+        'Instrument Sans',
+        'Sora',
+        ui-sans-serif,
+        system-ui,
+        sans-serif,
+        'Apple Color Emoji',
+        'Segoe UI Emoji',
+        'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    --default-mono-font-family: var(--font-mono);
+}
+
+body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--default-font-family);
+}
